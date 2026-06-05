@@ -1,0 +1,37 @@
+{
+   "action": {
+      "default_icon": "icon.png",
+      "default_popup": "popup.html",
+      "default_title": "Simple Browser Lock"
+   },
+   "author": "Spinej Andrej",
+   "background": {
+      "service_worker": "service-worker.js",
+      "type": "module"
+   },
+   "commands": {
+      "lock_browser_now_fixed": {
+         "description": "Lock Browser With Ctrl+M",
+         "suggested_key": {
+            "default": "Ctrl+M",
+            "mac": "Command+M"
+         }
+      }
+   },
+   "description": "Simple password-based browser lock extension",
+   "icons": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+   },
+   "manifest_version": 3,
+   "name": "Simple Browser Lock",
+   "options_page": "options.html",
+   "permissions": [
+      "notifications",
+      "tabs",
+      "windows",
+      "storage"
+   ],
+   "version": "1.0.0"
+}

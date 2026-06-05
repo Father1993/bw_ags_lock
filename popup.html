@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Browser Lock</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      margin: 5px 0;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    button.danger {
+      background-color: #f44336;
+    }
+    button.danger:hover {
+      background-color: #da190b;
+    }
+    .status {
+      text-align: center;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 4px;
+    }
+    .locked {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+    .unlocked {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <h3>Browser Lock</h3>
+  <div id="status" class="status unlocked">Status: Unlocked</div>
+  <button id="lock-btn">Lock Browser</button>
+  <button id="options-btn">Set Password</button>
+  
+  <script>
+    // Проверяем статус блокировки
+    chrome.runtime.sendMessage({ action: 'getStatus' }, (response) => {
+      const statusDiv = document.getElementById('status');
+      if (response.locked) {
+        statusDiv.textContent = 'Status: Locked';
+        statusDiv.className = 'status locked';
+      } else {
+        statusDiv.textContent = 'Status: Unlocked';
+        statusDiv.className = 'status unlocked';
+      }
+    });
+
+    document.getElementById('lock-btn').addEventListener('click', () => {
+      chrome.runtime.sendMessage({ action: 'lock' });
+      window.close();
+    });
+
+    document.getElementById('options-btn').addEventListener('click', () => {
+      chrome.runtime.openOptionsPage();
+      window.close();
+    });
+  </script>
+</body>
+</html>
